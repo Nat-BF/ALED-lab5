@@ -164,7 +164,16 @@ public class Patient extends Thread {
 	 */
 	@Override
 	public void run() {
-		// TODO
+		location.enter(this);
+		attendedAtLocation();
+		location.exit(this); //Para que atiendan en admisión-- si primero se hace transfer no se atiende en admisión
+		while(indexProtocol < protocol.size()) {
+			advanceProtocol();
+			location.enter(this);
+			attendedAtLocation();
+			location.exit(this);
+		}
+		EmergencyRoomGUI.getInstance().removePatient(this);
 	}
 
 }

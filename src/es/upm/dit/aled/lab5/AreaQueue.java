@@ -1,5 +1,6 @@
 package es.upm.dit.aled.lab5;
 
+import java.awt.Color;
 import java.util.LinkedList;
 import java.util.Queue;
 
@@ -13,6 +14,30 @@ import es.upm.dit.aled.lab5.gui.Position2D;
  * @author rgarciacarmona
  */
 public class AreaQueue extends Area {
+	private Queue<Patient> waitQueue;
 
-	// TODO
+	public AreaQueue(String name, int time, int capacity, Position2D position) {
+		super(name, time, capacity, position);
+	}
+	
+	@Override
+	public synchronized void enter (Patient p) {
+		waitQueue.add(p);
+		waiting++;
+		while(numPatients>=capacity) {
+			try{
+				wait();
+			}catch(InterruptedException e) {
+				e.printStackTrace();
+			}
+		}
+		if (waitQueue.peek()==p) {//si el paciente es el primero
+			waitQueue.remove();
+			numPatients++;
+			waiting--;	
+		}
+		
+	}
+	
+	
 }
