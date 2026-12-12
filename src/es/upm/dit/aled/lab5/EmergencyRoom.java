@@ -19,7 +19,7 @@ import es.upm.dit.aled.lab5.gui.Position2D;
  */
 public class EmergencyRoom {
 
-	private Map<String, Area> areas;
+	private Map<String, Area> areas; 
 	private Map<Integer, Patient> patients;
 
 	/**
@@ -28,7 +28,7 @@ public class EmergencyRoom {
 	public EmergencyRoom() {
 		this.areas = new HashMap<String, Area>();
 		this.patients = new HashMap<Integer, Patient>();
-	}
+	} 
 
 	/**
 	 * Adds a new Area to the EmergencyRoom
