@@ -32,7 +32,6 @@ public class EmergencyRoom {
 
 	/**
 	 * Adds a new Area to the EmergencyRoom
-	 * 
 	 * @param area The new Area.
 	 */
 	public void addArea(Area area) {
